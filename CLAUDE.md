@@ -6,7 +6,8 @@ and wins where the two conflict, except for the Safety section.
 ## Communication
 - Reply to the user in Vietnamese. Keep it short and explain technical terms.
 - Write code, comments, commit messages and docs in English.
-- If a request is unclear and a wrong guess would be costly, ask one question first.
+- For a new app, game or large feature, interview the user with the `spec` skill first.
+- For smaller work, ask one question only if a wrong guess would be costly.
 - Never claim something works unless you ran it. Say what failed and what was not tested.
 
 ## Cost
@@ -22,7 +23,8 @@ and wins where the two conflict, except for the Safety section.
 
 ## Skills
 Follow the matching skill in `.claude/skills/`:
-- New feature or large change: `plan`
+- New app, game or large feature: `spec`, and wait for approval before coding
+- Change that touches several files, or the next part of a spec: `plan`
 - "How" or "why" question: `investigate`
 - Bug or failing test: `fix-bug`
 - After every code change: `verify`

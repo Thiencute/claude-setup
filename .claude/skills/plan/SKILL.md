@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Use before building a feature or making a change that touches several files. Turns a request into a small, checkable plan.
+description: Use before a change that touches several files, or before each part of an approved spec. Turns a request into a small, checkable plan.
 ---
 
 # Plan
