@@ -1,6 +1,6 @@
 # Spec: brian-init
 
-Status: approved on 2026-12-23. Part 1 in progress
+Status: approved on 2026-12-23. Parts 1 and 2 built
 
 ## Goal and users
 One command that prepares any project, new or existing, so that Claude follows the same
@@ -32,7 +32,8 @@ Users: one developer and Claude.
 | `harness.json` | Commands and limits for this project |
 | `scripts/check.mjs` | Runs every check; the same command is used locally, in hooks and in CI |
 | `.claude/settings.json` | Hooks that run the checks and block dangerous commands |
-| `.github/workflows/check.yml` | Runs the same checks on every push and pull request |
+| `.vscode/tasks.json` | Runs `check` in VS Code and lists problems by line |
+| `.github/workflows/check.yml` | Runs the same checks on every push, which also covers pull requests |
 
 ## Requirements
 - R1. Works on an empty folder and on an existing project.
@@ -45,8 +46,10 @@ Users: one developer and Claude.
   Changes under 20 added lines are exempt, because one useful comment would fail them.
   Licence headers, tool directives and public API docs do not count.
 - R8. R6 and R7 look only at added lines, so old code does not block new work.
-- R9. A hook runs `check` before Claude finishes a task that changed code.
-- R10. A hook blocks force-push and direct commits to `main`.
+- R9. A hook runs `check` before Claude finishes a task that changed code. It skips a state
+  that already passed, and sends Claude back once per task, so it cannot loop.
+- R10. A hook blocks force-push, and direct commits, merges and pushes to `main`. It guards
+  against mistakes; branch protection on GitHub is the real barrier.
 - R11. CI runs the same `check` command and needs no paid service.
 - R12. Running `/brian-init` again updates the shared parts and keeps the project's own settings.
 - R13. Project-specific rules stay separate from shared rules.

@@ -1,0 +1,13 @@
+{
+  "base": "main",
+  "projects": [
+    {
+      "path": ".",
+      "lint": "node --check scripts/check.mjs && node --check scripts/guard.mjs && node --check scripts/stop-check.mjs",
+      "test": "node --test tests/check.test.mjs tests/hooks.test.mjs",
+      "build": ""
+    }
+  ],
+  "comments": { "maxPercent": 10, "minAddedLines": 20 },
+  "ignore": ["tests/**"]
+}

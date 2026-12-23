@@ -109,6 +109,7 @@ function findBase(branch) {
   const isCommit = (ref) => git("rev-parse", "--verify", "--quiet", `${ref}^{commit}`).ok;
   if (!isCommit("HEAD")) return EMPTY_TREE;
   const requested = process.env.CHECK_BASE;
+  if (/^0+$/.test(requested ?? "")) return EMPTY_TREE;
   const candidates = requested ? [requested] : [`origin/${branch}`, branch];
   const ref = candidates.find(isCommit);
   if (!ref) throw new SetupError(`cannot find the base to compare with: ${candidates.join(" or ")}`);
@@ -241,7 +242,7 @@ function measureComments(changes) {
     for (const n of added) {
       if (!lines[n - 1].trim()) continue;
       total++;
-      if (counted.has(n)) comments.push(`${path}:${n}`);
+      if (counted.has(n)) comments.push(`${path}:${n}: comment counted towards the limit`);
     }
   }
   return { total, comments };

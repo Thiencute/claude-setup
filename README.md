@@ -3,7 +3,7 @@
 A base for starting projects with Claude: shared rules, workflow skills and one check command.
 See the [spec](docs/specs/brian-init.md) for the full plan.
 
-Status: part 1 of 4, the check command, is built. Hooks, CI and `/brian-init` are not built yet.
+Status: the check command, hooks, CI and VS Code task are built. `/brian-init` is not built yet.
 
 ## Requirements
 - [Node.js](https://nodejs.org) 20 or later, in every project that uses the check command, whatever its language
@@ -12,7 +12,8 @@ Status: part 1 of 4, the check command, is built. Hooks, CI and `/brian-init` ar
 Check with `node --version` and `git --version`. No npm packages are needed.
 
 ## Check command
-Copy `template/harness.json` and `template/scripts/check.mjs` into a project, fill in its commands, then run:
+Until `/brian-init` exists, copy everything in `template/` into a project, fill in the commands in
+`harness.json`, then run:
 
 ```
 node scripts/check.mjs
@@ -29,7 +30,21 @@ node scripts/check.mjs
 Exit codes: 0 passed, 1 a check failed, 2 the setup is wrong.
 An empty command is reported as "not configured", never as passed.
 
+## Where it runs
+| Place | How |
+|---|---|
+| Any terminal | `node scripts/check.mjs` |
+| VS Code, Cursor | Terminal > Run Task > check. Problems appear by line in the Problems tab |
+| Claude Code | Before Claude finishes a task. Force-push and direct changes to `main` are blocked |
+| GitHub | On every push. Add steps to `check.yml` that install what the project needs |
+
+To make a failed check block merging, protect `main` in the GitHub repository settings and require the
+`check` job. Private repositories may need a paid plan for this.
+
 ## Develop
+This repository uses its own template. After editing `template/`, copy the changes to the root;
+a test fails if they differ.
+
 ```
 node --test tests/*.test.mjs
 ```

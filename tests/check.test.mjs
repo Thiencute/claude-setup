@@ -218,6 +218,11 @@ test("a folder without git reports the diff checks as not configured", (t) => {
   assert.match(out, /NOT CONFIGURED\s+secrets: not a git repository/);
 });
 
+test("a first push with an all-zero base checks everything", (t) => {
+  const project = sample(t, { files: { "a.js": `const a = "${secret}";\n` } });
+  expectFailure(project.check({ CHECK_BASE: "0".repeat(40) }), /a\.js:1/);
+});
+
 test("setup mistakes stop the check instead of passing", (t) => {
   const cases = [
     [{ config: { base: "missing" } }, {}, /cannot find the base/],

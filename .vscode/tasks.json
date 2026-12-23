@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "check",
+      "type": "process",
+      "command": "node",
+      "args": ["scripts/check.mjs"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": {
+        "owner": "check",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": { "regexp": "^\\s+(.+?):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 }
+      }
+    }
+  ]
+}

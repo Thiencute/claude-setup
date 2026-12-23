@@ -57,7 +57,6 @@ Never delete, skip or weaken a test to make it pass.
 
 ## Git
 - Work on a branch, never directly on `main`. Merge only after the user approves.
-- Exception: rule updates the user asked for may go straight to `main` in this setup repo.
 - Make small commits, one purpose each.
 
 ## Safety
