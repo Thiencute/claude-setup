@@ -1,0 +1,6 @@
+{
+  "base": "main",
+  "projects": [{ "path": ".", "lint": "", "test": "", "build": "" }],
+  "comments": { "maxPercent": 10, "minAddedLines": 20 },
+  "ignore": []
+}

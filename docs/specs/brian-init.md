@@ -1,6 +1,6 @@
 # Spec: brian-init
 
-Status: waiting for approval
+Status: approved on 2026-12-23. Part 1 in progress
 
 ## Goal and users
 One command that prepares any project, new or existing, so that Claude follows the same
@@ -41,7 +41,8 @@ Users: one developer and Claude.
 - R4. A step with no command is reported as "not configured", never as passed.
 - R5. `check` fails when lint, test or build fails.
 - R6. `check` fails when added lines contain a likely secret or a skipped or focused test.
-- R7. `check` fails when comments exceed a set share of the added lines (default 15%).
+- R7. `check` fails when comments exceed a set share of the added lines (default 10%).
+  Changes under 20 added lines are exempt, because one useful comment would fail them.
   Licence headers, tool directives and public API docs do not count.
 - R8. R6 and R7 look only at added lines, so old code does not block new work.
 - R9. A hook runs `check` before Claude finishes a task that changed code.
@@ -68,8 +69,7 @@ Users: one developer and Claude.
 - No GitHub repository: everything except CI still works.
 
 ## Assumptions
-- A1. The command name is `brian-init`, exactly as typed.
-- A2. `check.mjs` needs Node.js but no packages.
+- A2. `check.mjs` needs Node.js 20 or later but no packages. The README says so.
 - A3. Hooks run in Claude Code. In other places the check command and CI are the safety net.
 - A4. Private repositories on a free GitHub plan may not support branch protection.
 
