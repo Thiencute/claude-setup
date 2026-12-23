@@ -66,9 +66,11 @@ function loadConfig() {
     const unknown = Object.keys(value).filter((key) => !allowed.includes(key));
     if (unknown.length) throw new SetupError(`unknown setting in ${where}: ${unknown.join(", ")}`);
   };
-  onlyKeys(config, ["base", "projects", "comments", "ignore"], "harness.json");
+  onlyKeys(config, ["base", "author", "projects", "comments", "ignore"], "harness.json");
   const { base = "main", projects, comments = {}, ignore = [] } = config;
   if (typeof base !== "string" || !base) throw new SetupError("base must be a branch name");
+  if (config.author && !/^[^<>]+ <[^<>\s]+@[^<>\s]+>$/.test(config.author))
+    throw new SetupError('author must look like "Name <email>"');
   if (!Array.isArray(projects) || !projects.length)
     throw new SetupError("projects must list at least one folder");
   for (const project of projects) {

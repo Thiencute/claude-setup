@@ -58,6 +58,8 @@ Never delete, skip or weaken a test to make it pass.
 ## Git
 - Work on a branch, never directly on `main`. Merge only after the user approves.
 - Make small commits, one purpose each.
+- Commit with the `author` from `harness.json`. If it is empty, ask the user before the first commit.
+- End commits that Claude wrote with `Co-Authored-By: Claude <noreply@anthropic.com>`.
 
 ## Safety
 - Never commit passwords, API keys, tokens or `.env` files.

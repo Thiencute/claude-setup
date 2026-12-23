@@ -1,5 +1,6 @@
 {
   "base": "main",
+  "author": "Thiencute <73984175+Thiencute@users.noreply.github.com>",
   "projects": [
     {
       "path": ".",

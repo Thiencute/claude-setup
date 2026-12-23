@@ -226,6 +226,7 @@ test("a first push with an all-zero base checks everything", (t) => {
 test("setup mistakes stop the check instead of passing", (t) => {
   const cases = [
     [{ config: { base: "missing" } }, {}, /cannot find the base/],
+    [{ config: { author: "Someone" } }, {}, /author must look like/],
     [{ commands: { tests: "exit 0" } }, {}, /unknown setting in projects: tests/],
     [{ config: { comments: { maxPercent: "10" } } }, {}, /must be numbers/],
     [{}, { CHECK_BASE: "missing" }, /cannot find the base/],

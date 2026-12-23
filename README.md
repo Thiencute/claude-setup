@@ -22,6 +22,7 @@ node scripts/check.mjs
 | Setting in `harness.json` | Meaning |
 |---|---|
 | `base` | Branch that changes are compared with |
+| `author` | Name and email that Claude must commit with, as `Name <email>`. Empty means no check |
 | `projects` | Folders, each with its own `lint`, `test` and `build` command |
 | `comments.maxPercent` | Highest share of comment lines among added lines |
 | `comments.minAddedLines` | Smaller changes skip the comment limit |

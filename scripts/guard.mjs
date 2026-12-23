@@ -50,12 +50,25 @@ function parseGit(words) {
     if (words[i] === "-C") folder = words[i + 1] ?? ".";
     i += OPTIONS_WITH_VALUE.includes(words[i]) ? 2 : 1;
   }
-  return { folder, action: words[i], args: words.slice(i + 1) };
+  const assigned = words.slice(0, start).filter((word) => word.includes("="));
+  const env = Object.fromEntries(assigned.map((word) => word.split(/=(.*)/s).slice(0, 2)));
+  return { folder, env, options: words.slice(start + 1, i), action: words[i], args: words.slice(i + 1) };
 }
 
 function gitOutput(cwd, ...args) {
   const { status, stdout } = spawnSync("git", args, { cwd, encoding: "utf8" });
   return status === 0 ? stdout.trim() : null;
+}
+
+function commitAuthor({ env, options, args }, cwd) {
+  const flag = args.findIndex((arg) => arg === "--author" || arg.startsWith("--author="));
+  if (flag >= 0) return args[flag].split(/=(.*)/s)[1] ?? args[flag + 1];
+  const result = spawnSync("git", [...options, "var", "GIT_AUTHOR_IDENT"], {
+    cwd,
+    encoding: "utf8",
+    env: { ...process.env, ...env },
+  });
+  return result.stdout.replace(/ \d+ [+-]\d{4}\s*$/, "");
 }
 
 function isForced(args) {
@@ -71,7 +84,7 @@ function pushTargets(args, branch) {
   });
 }
 
-function findProblem(command, cwd, base) {
+function findProblem(command, cwd, { base = "main", author }) {
   let switchedTo = null;
   for (const words of splitCommands(command)) {
     const git = parseGit(words);
@@ -91,13 +104,17 @@ function findProblem(command, cwd, base) {
     const changesBranch = ["commit", "merge", "cherry-pick", "revert"].includes(git.action);
     if (changesBranch && branch === base && gitOutput(folder, "rev-parse", "--verify", "HEAD"))
       return `direct ${git.action} on ${base}; create a branch first`;
+    if (git.action === "commit" && author && commitAuthor(git, cwd) !== author) {
+      const [, name, email] = /^(.+) <(.+)>$/.exec(author) ?? [];
+      return `commit author must be ${author}; run: git config author.name "${name}" && git config author.email "${email}"`;
+    }
   }
   return null;
 }
 
 const input = JSON.parse(readFileSync(0, "utf8"));
-const { base = "main" } = JSON.parse(readFileSync(join(ROOT, "harness.json"), "utf8"));
-const problem = findProblem(input.tool_input?.command ?? "", input.cwd ?? ROOT, base);
+const config = JSON.parse(readFileSync(join(ROOT, "harness.json"), "utf8"));
+const problem = findProblem(input.tool_input?.command ?? "", input.cwd ?? ROOT, config);
 if (problem) {
   console.error(`Blocked: ${problem}. If it is really needed, ask the user to run it.`);
   process.exitCode = 2;

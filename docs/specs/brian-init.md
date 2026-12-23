@@ -50,6 +50,7 @@ Users: one developer and Claude.
   that already passed, and sends Claude back once per task, so it cannot loop.
 - R10. A hook blocks force-push, and direct commits, merges and pushes to `main`. It guards
   against mistakes; branch protection on GitHub is the real barrier.
+- R14. `/brian-init` asks who the commit author is. A hook blocks commits by anyone else.
 - R11. CI runs the same `check` command and needs no paid service.
 - R12. Running `/brian-init` again updates the shared parts and keeps the project's own settings.
 - R13. Project-specific rules stay separate from shared rules.

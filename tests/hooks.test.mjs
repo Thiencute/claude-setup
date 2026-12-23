@@ -95,6 +95,24 @@ test("guard allows the first commit and first push of a new repository", (t) => 
   assert.equal(project.guard("git commit -m first").code, 0);
 });
 
+test("guard blocks commits by anyone but the configured author", (t) => {
+  const project = sample(t);
+  const author = "Ann Lee <ann@example.com>";
+  project.write("harness.json", JSON.stringify({ author, projects: [{ path: "." }] }));
+  project.git("config", "user.name", "Claude");
+  project.git("config", "user.email", "bot@example.com");
+  const blocked = project.guard("git commit -m x");
+  assert.equal(blocked.code, 2);
+  assert.match(blocked.out, /git config author\.name "Ann Lee"/);
+  assert.equal(project.guard(`git commit --author="${author}" -m x`).code, 0);
+  project.git("config", "author.name", "Ann Lee");
+  project.git("config", "author.email", "ann@example.com");
+  assert.equal(project.guard("git commit -m x").code, 0);
+  assert.equal(project.guard("git -c author.name=Bot commit -m x").code, 2);
+  assert.equal(project.guard("GIT_AUTHOR_NAME=Bot git commit -m x").code, 2);
+  assert.equal(project.guard("git commit --author 'Bot <b@example.com>' -m x").code, 2);
+});
+
 test("stop hook stays quiet when nothing changed", (t) => {
   assert.deepEqual(sample(t, "work", "exit 1").stop(), { code: 0, out: "" });
 });
