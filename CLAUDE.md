@@ -20,6 +20,16 @@ and wins where the two conflict, except for the Safety section.
 - Read the existing code and follow its patterns.
 - Choose the simplest solution that works. Add no features or dependencies that were not requested.
 
+## Skills
+Follow the matching skill in `.claude/skills/`:
+- New feature or large change: `plan`
+- "How" or "why" question: `investigate`
+- Bug or failing test: `fix-bug`
+- After every code change: `verify`
+- New project that can run: `create-verification`
+- Before merging: `review`
+- After a correction: `learn`
+
 ## Fixing bugs
 1. Reproduce the bug.
 2. Find the root cause from evidence, not from a guess.
