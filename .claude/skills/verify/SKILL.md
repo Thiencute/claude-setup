@@ -11,7 +11,7 @@ description: Use after every code change and before saying a task is done. Runs 
 3. Use the changed behavior as a user would, on a phone-sized screen if it has a UI.
 4. Try one edge case: empty input, repeated taps, a reload, or no network.
 5. Check the console and logs for new errors.
-6. Run the related tests.
+6. Run the related tests, then the project's check command if it has one.
 7. Capture evidence: test output, a screenshot, or both. Look at the screenshot.
 
 Report in Vietnamese:

@@ -7,6 +7,7 @@ description: Use once per project, when it first runs, or when its screens chang
 
 Create `.claude/skills/verify-app/SKILL.md` in the project with these sections:
 
+- Check: one command that runs lint, type check, tests and build, and fails if any of them fails
 - Launch: the exact command and address, and how to know the app is ready
 - Doctor: quick checks that the environment works
 - Drive: how to click, type and read state automatically

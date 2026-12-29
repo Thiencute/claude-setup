@@ -19,6 +19,8 @@ and wins where the two conflict, except for the Safety section.
 ## Before coding
 - State what "done" means as a short list of checks.
 - Read the existing code and follow its patterns.
+- For logic that changes saved data, money, items or permissions, list the implicit invariants:
+  what must always stay true, even if no code says so.
 - Choose the simplest solution that works. Add no features or dependencies that were not requested.
 
 ## Skills
@@ -47,6 +49,13 @@ A task is done only when all of these are true:
 - The report includes evidence: test output or a screenshot.
 
 Never delete, skip or weaken a test to make it pass.
+
+## Tests
+- Checks must be deterministic: same code, same result. Fix random seeds, and control time and network.
+- Cover each invariant with a property-based test when many inputs are possible. Otherwise use
+  plain example tests.
+- When a random input finds a failure, keep its seed or input as a permanent test.
+- Make sure a new test can fail: break the code briefly, see it fail, then restore the code.
 
 ## Preventing repeat mistakes
 - When the user corrects the same thing twice, enforce it with the first option that fits:
